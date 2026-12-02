@@ -1,0 +1,12 @@
+@use "sass:math";
+
+@function fluid-size($min-size, $max-size, $min-viewport: 320px, $max-viewport: 1200px) {
+  $slope: math.div($max-size - $min-size, $max-viewport - $min-viewport);
+  $intercept: $min-size - $slope * $min-viewport;
+
+  @return clamp(
+    #{$min-size},
+    calc(#{$intercept} + #{$slope * 100}vw),
+    #{$max-size}
+  );
+}

@@ -1,0 +1,5 @@
+@use "functions" as responsive;
+
+@mixin fluid-property($property, $min-size, $max-size, $min-viewport: 320px, $max-viewport: 1200px) {
+  #{$property}: responsive.fluid-size($min-size, $max-size, $min-viewport, $max-viewport);
+}
